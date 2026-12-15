@@ -47,7 +47,7 @@ const Repo = ({ repo, context, additionalProperty, onRemoveButtonClick, onClick 
       >
         <span className="block font-semibold text-on-surface">{repo.full_name}</span>
         <span className="mt-1 flex gap-4 text-xs text-on-surface-variant">
-          <span className="flex items-center gap-1"><Star size={14} /> {repo.stargazers_count.toLocaleString()}</span>
+          <span className="flex items-center gap-1"><Star size={14} className="text-tertiary" /> {repo.stargazers_count.toLocaleString()}</span>
           <span className="flex items-center gap-1"><GitFork size={14} /> {repo.forks_count.toLocaleString()}</span>
         </span>
       </button>
@@ -110,7 +110,7 @@ const Repo = ({ repo, context, additionalProperty, onRemoveButtonClick, onClick 
 
         <div className="pt-2">
           <div className="h-1.5 w-full bg-surface-container rounded-full overflow-hidden">
-            <div className="h-full bg-primary transition-all duration-1000" style={{ width: `${sentimentScore}%` }}></div>
+            <div className="h-full bg-secondary transition-all duration-1000" style={{ width: `${sentimentScore}%` }}></div>
           </div>
           <p className="text-[10px] mt-2 text-on-surface-variant font-medium">{sentimentScore}% Community Sentiment Score</p>
         </div>
