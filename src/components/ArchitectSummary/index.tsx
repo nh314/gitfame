@@ -7,10 +7,9 @@ type Props = {
 };
 
 export default function ArchitectSummary({ repos }: Props) {
-  if (!repos || repos.length === 0) return null;
-
   // O(n) loop instead of two O(n log n) sorts — only need min/max
-  const { dominantRepo, mostActiveRepo } = useMemo(() => {
+  const summary = useMemo(() => {
+    if (repos.length === 0) return null;
     let dominant = repos[0];
     let mostActive = repos[0];
     for (const repo of repos) {
@@ -19,6 +18,9 @@ export default function ArchitectSummary({ repos }: Props) {
     }
     return { dominantRepo: dominant, mostActiveRepo: mostActive };
   }, [repos]);
+
+  if (!summary) return null;
+  const { dominantRepo, mostActiveRepo } = summary;
 
   return (
     <div className="bg-primary/5 rounded-xl p-8 border border-primary-fixed-dim/30 flex flex-col md:flex-row items-start gap-6">

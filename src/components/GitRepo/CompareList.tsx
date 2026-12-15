@@ -4,6 +4,7 @@ import Filter from "./CompareListFilter";
 import CompareTable from "../CompareTable";
 import ArchitectSummary from "../ArchitectSummary";
 import { Plus } from "lucide-react";
+import { sortRepositories } from "./sortRepositories";
 
 type Props = {
   repos?: Array<GitRepo>;
@@ -12,7 +13,7 @@ type Props = {
   additionalProperty?: string;
   onRemoveButton?: (index: number) => Promise<GitRepo>;
   onSortPropertyChange: (e: SyntheticEvent<HTMLSelectElement>) => void;
-  onSortOrderChange: (e: SyntheticEvent<HTMLSelectElement>) => void;
+  onSortOrderChange: (order: number) => void;
 };
 
 const CompareList = ({
@@ -27,26 +28,24 @@ const CompareList = ({
 
   // Memoize sorted copy to avoid re-sorting on every render
   const sortedRepos = useMemo(
-    () => [...repos].sort((a: GitRepo, b: GitRepo) => {
-      const aValue = Number(a[sortBy] ?? 0);
-      const bValue = Number(b[sortBy] ?? 0);
-      return (bValue - aValue) * order;
-    }),
+    () => sortRepositories(repos, sortBy, order),
     [repos, sortBy, order]
   );
 
   return (
     <div className="space-y-12">
       <section className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        {sortedRepos.map((repo: GitRepo, index: number) => (
+        {sortedRepos.map((repo: GitRepo) => (
           <Repo
             key={repo.id}
             repo={repo}
             context="compare"
             additionalProperty={additionalProperty}
             onRemoveButtonClick={() => {
-              onRemoveButton &&
-                onRemoveButton(index)
+              const originalIndex = repos.findIndex((selectedRepo) => selectedRepo.id === repo.id);
+              if (!onRemoveButton || originalIndex < 0) return;
+
+              onRemoveButton(originalIndex)
                   .then(() => {
                     // Load toast lazily to defer third-party library loading
                     import("react-toastify").then(({ toast }) => {
@@ -76,10 +75,11 @@ const CompareList = ({
       {repos.length > 0 && (
         <section className="space-y-6">
           <Filter
+            sortOrder={order}
             onSortPropertyChange={onSortPropertyChange}
             onSortOrderChange={onSortOrderChange}
           />
-          <CompareTable repos={repos} />
+          <CompareTable repos={sortedRepos} />
           <ArchitectSummary repos={repos} />
         </section>
       )}
