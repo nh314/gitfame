@@ -41,7 +41,7 @@ export const useRepoStore = create<RepoStoreState>((set, get) => ({
   term: '',
   errorMessage: '',
   
-  setTerm: (term: string) => set({ term, maxPage: undefined }),
+  setTerm: (term: string) => set({ term, maxPage: undefined, searchResult: term ? get().searchResult : [] }),
   
   setOfflineMessage: (message?: string) => set({ offLineMessage: message }),
   
@@ -62,19 +62,21 @@ export const useRepoStore = create<RepoStoreState>((set, get) => ({
         searchResult: repos.items,
         errorMessage: '',
         maxPage: newMaxPage,
+        page: usePage,
         passedTerm: term,
         isLoading: false,
       });
-    } catch (e: any) {
+    } catch (e: unknown) {
       if (e instanceof GitHub.ReponseError) {
         set((state) => ({
-          errorMessage: "GitHub hates you !",
+          errorMessage: "GitHub could not complete the search. Please try again.",
           page: Math.max(1, state.page - 1),
           isLoading: false,
         }));
       } else {
+        const message = e instanceof Error ? e.message : 'An unexpected error occurred';
         set({
-          errorMessage: e.message || 'An error occurred',
+          errorMessage: message,
           isLoading: false,
         });
       }
@@ -137,6 +139,6 @@ export const useRepoStore = create<RepoStoreState>((set, get) => ({
   },
 
   handleNewComparison: () => {
-    set({ selectedRepos: [] });
+    set({ selectedRepos: [], searchResult: [], term: '', page: 1, maxPage: undefined, passedTerm: undefined, errorMessage: '' });
   },
 }));

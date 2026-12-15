@@ -116,17 +116,17 @@ const App = () => {
   );
 
   return (
-    <Router>
+    <Router basename={import.meta.env.BASE_URL}>
       <div className="bg-surface text-on-surface min-h-screen font-body">
         {offLineMessage ? (
-          <div className="bg-error text-on-error p-2 text-center text-sm font-semibold">
+          <div role="alert" className="fixed inset-x-0 top-0 z-[70] bg-error text-on-error p-2 text-center text-sm font-semibold">
             {offLineMessage}
           </div>
         ) : null}
         
         <Sidebar onNewComparison={handleNewComparison} />
         
-        <main className="ml-64 min-h-screen relative flex flex-col">
+        <main className="lg:ml-64 min-h-screen relative flex flex-col pb-20 lg:pb-0">
           <TopBar 
             term={term}
             onSubmit={handleSearchSubmit}
@@ -137,7 +137,7 @@ const App = () => {
           
           {/* Search Results Overlay */}
           {(searchResult?.length ?? 0) > 0 ? (
-            <div className="absolute top-16 left-8 right-8 z-50 max-w-xl mx-auto">
+            <div className="absolute top-16 left-4 right-4 lg:left-8 lg:right-8 z-50 max-w-xl mx-auto">
               <SearchResultList
                 onRepoClick={handleRepoClick}
                 repos={searchResult!}
@@ -152,7 +152,7 @@ const App = () => {
           ) : null}
           
           {errorMessage ? (
-            <div className="mx-10 mt-4 p-4 bg-error-container text-on-error-container rounded-lg font-medium">
+            <div role="alert" className="mx-4 lg:mx-10 mt-4 p-4 bg-error-container text-on-error-container rounded-lg font-medium">
               {errorMessage}
             </div>
           ) : null}
@@ -202,10 +202,11 @@ function HomePage({
   onRemoveButton,
 }: HomePageProps) {
   return (
-    <div className="p-10 space-y-12">
+    <div className="p-4 sm:p-6 lg:p-10 space-y-8 lg:space-y-12">
       <section className="space-y-2">
-        <h1 className="text-4xl font-headline font-extrabold text-on-surface">Repository Benchmarking</h1>
-        <p className="text-on-surface-variant font-body">Technical audit and performance comparison between leading frameworks.</p>
+        <p className="text-xs font-bold uppercase tracking-[0.18em] text-primary">Repository benchmark</p>
+        <h1 className="text-3xl sm:text-4xl font-headline font-extrabold text-on-surface">Repository Benchmarking</h1>
+        <p className="text-sm sm:text-base text-on-surface-variant font-body">Compare adoption, activity, and maintenance signals across repositories.</p>
       </section>
       
       <CompareList

@@ -68,7 +68,9 @@
 
 @layer base {
   body {
-    @apply font-body bg-surface text-on-surface;
+    @apply font-body bg-surface text-on-surface antialiased;
+    margin: 0;
+    min-width: 320px;
   }
 
   /* Accessibility: Prefers Reduced Motion */

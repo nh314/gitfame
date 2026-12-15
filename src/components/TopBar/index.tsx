@@ -11,10 +11,10 @@ type Props = {
 
 const TopBar = ({ term, isLoading, formRef, onSubmit, onTermChange }: Props) => {
   return (
-    <header className="w-full sticky top-0 z-40 bg-surface-container-low/80 backdrop-blur-md flex justify-between items-center px-8 h-16 font-headline tracking-tight">
-      <div className="flex items-center gap-8 flex-1">
-        <span className="text-xl font-bold text-on-surface">GitFame</span>
-        <div className="relative w-full max-w-xl">
+    <header className="w-full sticky top-0 z-40 bg-surface-container-low/90 backdrop-blur-md flex justify-between items-center px-4 sm:px-6 lg:px-8 h-16 border-b border-outline-variant/10 font-headline tracking-tight">
+      <div className="flex items-center gap-4 sm:gap-8 flex-1">
+        <span className="hidden sm:block text-xl font-bold text-on-surface">GitFame</span>
+        <div className="relative w-full sm:max-w-xl">
           <Input
             term={term}
             isLoading={isLoading}

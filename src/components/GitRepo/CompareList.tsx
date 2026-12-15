@@ -27,7 +27,11 @@ const CompareList = ({
 
   // Memoize sorted copy to avoid re-sorting on every render
   const sortedRepos = useMemo(
-    () => [...repos].sort((a: GitRepo, b: GitRepo) => (b[sortBy] - a[sortBy]) * order),
+    () => [...repos].sort((a: GitRepo, b: GitRepo) => {
+      const aValue = Number(a[sortBy] ?? 0);
+      const bValue = Number(b[sortBy] ?? 0);
+      return (bValue - aValue) * order;
+    }),
     [repos, sortBy, order]
   );
 
@@ -54,8 +58,9 @@ const CompareList = ({
         ))}
 
         {/* Empty Add Card Placeholder */}
-        <div
-          className="bg-surface-container-low border-2 border-dashed border-outline-variant/30 rounded-xl flex flex-col items-center justify-center p-6 space-y-4 hover:bg-surface-container transition-colors cursor-pointer group"
+        <button
+          type="button"
+          className="min-h-48 bg-surface-container-low border-2 border-dashed border-outline-variant/30 rounded-xl flex flex-col items-center justify-center p-6 space-y-4 hover:bg-surface-container transition-colors cursor-pointer group text-left"
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
         >
           <div className="w-12 h-12 rounded-full bg-surface-container-lowest flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
@@ -65,7 +70,7 @@ const CompareList = ({
             <p className="font-headline font-bold text-on-surface">Add Repository</p>
             <p className="text-xs text-on-surface-variant px-8 mt-1">Search and select another repository to compare architectural metrics.</p>
           </div>
-        </div>
+        </button>
       </section>
 
       {repos.length > 0 && (

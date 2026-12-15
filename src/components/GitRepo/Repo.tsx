@@ -68,7 +68,7 @@ const Repo = ({ repo, context, additionalProperty, onRemoveButtonClick, onClick 
     return (
       <div className="bg-surface-container-lowest p-6 rounded-xl space-y-6 transition-all duration-300 hover:bg-surface-container-high group border border-outline-variant/10 relative">
         <button
-          className="absolute -top-2 -right-2 w-8 h-8 bg-error text-on-error rounded-full opacity-0 group-hover:opacity-100 transition-opacity shadow-md flex items-center justify-center z-10 hover:bg-error-dim"
+          className="absolute -top-2 -right-2 w-9 h-9 bg-error text-on-error rounded-full opacity-100 lg:opacity-0 lg:group-hover:opacity-100 transition-opacity shadow-md flex items-center justify-center z-10 hover:bg-error-dim"
           onClick={onRemoveButtonClick}
           title="Remove"
         >
