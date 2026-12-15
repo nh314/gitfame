@@ -3,7 +3,7 @@ import Repo, { GitRepo } from "./Repo";
 
 type Props = {
   repos: Array<GitRepo>;
-  onRepoClick: (event: SyntheticEvent<HTMLDivElement>, repo: GitRepo) => void;
+  onRepoClick: (event: SyntheticEvent<HTMLButtonElement>, repo: GitRepo) => void;
   nextHandler: (term: string, page: number) => void;
   prevHandler: (term: string, page: number) => void;
   minPage?: number;

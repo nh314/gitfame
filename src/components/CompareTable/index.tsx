@@ -6,14 +6,14 @@ type Props = {
 };
 
 export default function CompareTable({ repos }: Props) {
-  if (!repos || repos.length === 0) return null;
-
   // Memoize formatted dates to avoid re-parsing strings in render loop
   const formattedDates = useMemo(() => {
     return repos.map(repo => 
       repo.updated_at ? new Date(repo.updated_at).toLocaleDateString() : 'Unknown'
     );
   }, [repos]);
+
+  if (repos.length === 0) return null;
 
   return (
     <div className="overflow-hidden rounded-xl bg-surface-container-lowest border border-outline-variant/10">

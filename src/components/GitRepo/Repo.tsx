@@ -26,17 +26,18 @@ type Props = {
   context?: string;
   additionalProperty?: string | null;
   onRemoveButtonClick?: (event: MouseEvent<HTMLButtonElement>) => void;
-  onClick?: (event: SyntheticEvent<HTMLDivElement>, repo: GitRepo) => void;
+  onClick?: (event: SyntheticEvent<HTMLButtonElement>, repo: GitRepo) => void;
 };
 
 const Repo = ({ repo, context, additionalProperty, onRemoveButtonClick, onClick }: Props) => {
   const renderForSearchResulList = () => {
     return (
-      <div
-        onClick={(e: SyntheticEvent<HTMLDivElement>) => {
+      <button
+        type="button"
+        onClick={(e: SyntheticEvent<HTMLButtonElement>) => {
           onClick && onClick(e, repo);
         }}
-        className="px-4 py-3 hover:bg-surface-container-high cursor-pointer transition-colors border-b border-outline-variant/10 last:border-b-0"
+        className="w-full text-left px-4 py-3 hover:bg-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary cursor-pointer transition-colors border-b border-outline-variant/10 last:border-b-0"
         title={
           "Stars: " +
           repo.stargazers_count.toLocaleString() +
@@ -44,12 +45,12 @@ const Repo = ({ repo, context, additionalProperty, onRemoveButtonClick, onClick 
           repo.forks_count.toLocaleString()
         }
       >
-        <div className="font-semibold text-on-surface">{repo.full_name}</div>
-        <div className="text-xs text-on-surface-variant mt-1 flex gap-4">
+        <span className="block font-semibold text-on-surface">{repo.full_name}</span>
+        <span className="mt-1 flex gap-4 text-xs text-on-surface-variant">
           <span className="flex items-center gap-1"><Star size={14} /> {repo.stargazers_count.toLocaleString()}</span>
           <span className="flex items-center gap-1"><GitFork size={14} /> {repo.forks_count.toLocaleString()}</span>
-        </div>
-      </div>
+        </span>
+      </button>
     );
   };
 
@@ -68,9 +69,11 @@ const Repo = ({ repo, context, additionalProperty, onRemoveButtonClick, onClick 
     return (
       <div className="bg-surface-container-lowest p-6 rounded-xl space-y-6 transition-all duration-300 hover:bg-surface-container-high group border border-outline-variant/10 relative">
         <button
+          type="button"
           className="absolute -top-2 -right-2 w-9 h-9 bg-error text-on-error rounded-full opacity-100 lg:opacity-0 lg:group-hover:opacity-100 transition-opacity shadow-md flex items-center justify-center z-10 hover:bg-error-dim"
           onClick={onRemoveButtonClick}
           title="Remove"
+          aria-label={`Remove ${repo.full_name}`}
         >
           <X size={14} />
         </button>

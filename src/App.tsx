@@ -89,7 +89,7 @@ const App = () => {
 
   // Stable callback — avoids child re-renders from reference changes
   const handleRepoClick = useCallback(
-    (_event: SyntheticEvent<HTMLDivElement>, repo: GitRepo) => {
+    (_event: SyntheticEvent<HTMLButtonElement>, repo: GitRepo) => {
       selectRepo(repo);
     },
     [selectRepo]
@@ -111,7 +111,7 @@ const App = () => {
   );
 
   const handleSortOrderChange = useCallback(
-    (e: SyntheticEvent<HTMLSelectElement>) => setSortOrder(parseInt(e.currentTarget.value)),
+    (order: number) => setSortOrder(order),
     [setSortOrder]
   );
 
@@ -188,7 +188,7 @@ type HomePageProps = {
   sortOrder: number;
   additionalProperty?: string;
   onSortPropertyChange: (e: SyntheticEvent<HTMLSelectElement>) => void;
-  onSortOrderChange: (e: SyntheticEvent<HTMLSelectElement>) => void;
+  onSortOrderChange: (order: number) => void;
   onRemoveButton: (index: number) => Promise<GitRepo>;
 };
 
