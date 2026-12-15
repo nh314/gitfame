@@ -47,7 +47,7 @@ const Repo = ({ repo, context, additionalProperty, onRemoveButtonClick, onClick 
       >
         <span className="block font-semibold text-on-surface">{repo.full_name}</span>
         <span className="mt-1 flex gap-4 text-xs text-on-surface-variant">
-          <span className="flex items-center gap-1"><Star size={14} className="text-tertiary" /> {repo.stargazers_count.toLocaleString()}</span>
+          <span className="flex items-center gap-1"><Star size={14} className="text-primary" /> {repo.stargazers_count.toLocaleString()}</span>
           <span className="flex items-center gap-1"><GitFork size={14} /> {repo.forks_count.toLocaleString()}</span>
         </span>
       </button>
