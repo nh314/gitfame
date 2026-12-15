@@ -59,10 +59,10 @@ const CompareList = ({
         {/* Empty Add Card Placeholder */}
         <button
           type="button"
-          className="min-h-48 bg-surface-container-low border-2 border-dashed border-outline-variant/30 rounded-xl flex flex-col items-center justify-center p-6 space-y-4 hover:bg-surface-container transition-colors cursor-pointer group text-left"
+          className="min-h-48 bg-surface-container-low border-2 border-dashed border-primary/20 rounded-xl flex flex-col items-center justify-center p-6 space-y-4 hover:bg-primary-container/40 hover:border-primary/40 transition-colors cursor-pointer group text-left"
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
         >
-          <div className="w-12 h-12 rounded-full bg-surface-container-lowest flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
+          <div className="w-12 h-12 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container group-hover:scale-110 transition-transform">
             <Plus size={32} strokeWidth={1.5} />
           </div>
           <div className="text-center">
