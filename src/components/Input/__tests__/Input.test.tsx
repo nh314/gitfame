@@ -8,7 +8,7 @@ it("renders without crashing", () => {
 
 it("show term value correctly", () => {
   render(<Input isLoading={false} term="bar" onTermChange={() => {}} formRef={React.createRef<HTMLFormElement>()} />);
-  expect(screen.getByRole("textbox")).toHaveValue("bar");
+  expect(screen.getByRole("searchbox", { name: "Search repositories" })).toHaveValue("bar");
 });
 
 it("onTermChange handler work correctly", () => {
@@ -19,7 +19,7 @@ it("onTermChange handler work correctly", () => {
   
   render(<Input onTermChange={extraCallback} isLoading={false} term="bar" formRef={React.createRef<HTMLFormElement>()} />);
   
-  const input = screen.getByRole("textbox");
+  const input = screen.getByRole("searchbox", { name: "Search repositories" });
   fireEvent.change(input, { target: { value: "foo" } });
   
   expect(c).toEqual("bar foo");
